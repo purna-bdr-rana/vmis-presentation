@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw image originals (optimized copies live in public/images and public/logos)
+/public/images/unoptimized/
+
+# optimized images not used by any slide; remove a line here when you use one
+/public/images/climate-action.webp
+/public/images/nurture-a-tree.webp
+/public/images/upshift.webp
+/public/images/volunteers-group.webp
+/public/images/walk-the-talk.webp
+/public/images/wool.webp

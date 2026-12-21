@@ -1,26 +1,86 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #29231d;
+  --primary: #c2410c;
+  --primary-foreground: #fff;
+  --secondary: #f6f0e8;
+  --secondary-foreground: #30271f;
+  --muted: #fafaf9;
+  --muted-foreground: #66594d;
+  --accent: #fff2e2;
+  --accent-foreground: #6b3205;
+  --destructive: #b1372d;
+  --border: #e8ddd1;
+  --input: #d7c8b8;
+  --ring: #b54708;
+  --brand-orange: #f08a24;
+  --brand-ink: #b54708;
+  --brand-highlight: #ffc078;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --radius: 0.625rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Geist Variable", Arial, sans-serif;
+  --radius-md: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* { border-color: var(--border); }
+html { scrollbar-color: #bd9a7d var(--muted); }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--brand-highlight); color: var(--foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.presenter-view { width: min(100% - 36px, 720px); margin-inline: auto; padding-bottom: 32px; }
+.presenter-view > header { position: sticky; z-index: 1; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); background: white; }
+.presenter-view header span { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.presenter-view article { padding-top: 25px; }
+.presenter-view h1 { margin-bottom: 18px; font-size: clamp(1.65rem, 5vw, 2.65rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.04em; }
+.presenter-view p { max-width: 70ch; margin: 12px 0; font-size: 1.08rem; line-height: 1.62; }
+.presenter-view h2 { font-size: 1.15rem; font-weight: 680; }
+.presenter-view h3 { color: var(--primary); font-size: 1.07rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+.presenter-section, .presenter-context, .presenter-sources, .presenter-view footer { margin-top: 24px; padding-top: 17px; border-top: 1px solid var(--border); }
+.presenter-context summary { cursor: pointer; font-weight: 650; }
+.presenter-demo { display: grid; gap: 12px; margin-top: 18px; }
+.presenter-demo li { padding: 12px 14px; background: var(--muted); }
+.presenter-demo p { margin: 7px 0 0; }
+.presenter-sources, .presenter-view footer { color: var(--muted-foreground); }
+.presenter-sources p { font-size: 0.94rem; }
+.presenter-view footer { display: flex; flex-wrap: wrap; gap: 8px; }
+.presenter-view footer strong { color: var(--foreground); }
+
+.rehearsal-script h2 { margin-top: 2rem; }
+.rehearsal-script hr { margin-block: 1.5rem; }
+.rehearsal-script ul { list-style: disc; padding-inline-start: 1.25rem; }
+.rehearsal-script li + li { margin-top: .6rem; }
+.rehearsal-script table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+.rehearsal-script :is(th, td) { padding: .75rem; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.rehearsal-script th { background: var(--muted); }
+.rehearsal-script td:first-child { white-space: nowrap; }
