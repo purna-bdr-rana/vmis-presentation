@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, BookOpen, LayoutGrid, Maximize, Minimize, NotebookText } from "lucide-react";
-import { type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { deckPosition, slideFragment, slides, slideNumber, type SlideId } from "./deck";
+import { DownloadedVideoContext, demoVideoFile } from "./demo-video";
 import { RevealContext } from "./reveal";
 
 export const presenterMessages = {
@@ -49,14 +50,31 @@ function rewind() {
   else if (index > 0) goToSlide(index - 1, slides[index - 1].reveals);
 }
 
+function currentVideo() {
+  const video = document.querySelector<HTMLVideoElement>(".slide video");
+  return video && !video.ended && !video.error ? video : null;
+}
+
+/** On the video slide this plays or pauses, so a stray click can’t skip the video. */
+function playOrAdvance() {
+  const video = currentVideo();
+  if (!video) advance();
+  else if (video.paused) void video.play().catch(() => {});
+  else video.pause();
+}
+
 export function Presentation({ content }: { content: Record<SlideId, ReactNode> }) {
   const { index: activeIndex, reveal } = useDeckPosition();
   const active = slides[activeIndex];
   const hasMoreReveals = reveal < active.reveals;
   const fullscreen = useSyncExternalStore(subscribeToFullscreen, () => Boolean(document.fullscreenElement), () => false);
+  const deck = useRef<HTMLDivElement>(null);
   const notesWindow = useRef<Window | null>(null);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const [downloadedVideo, setDownloadedVideo] = useState<string | null>(null);
+  const [videoStatus, setVideoStatus] = useState("");
+  const videoDownload = useRef<AbortController | null>(null);
 
   const toggleFullscreen = useCallback(async () => {
     if (document.fullscreenElement) {
@@ -84,6 +102,49 @@ export function Presentation({ content }: { content: Record<SlideId, ReactNode> 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeIndex]);
+
+  // Download the whole video up front, so it plays smoothly even if the Wi-Fi is slow or drops.
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 741px)").matches) return;
+    const download = new AbortController();
+    videoDownload.current = download;
+    let url: string | undefined;
+
+    async function start() {
+      setVideoStatus("Loading video...");
+      try {
+        const response = await fetch(demoVideoFile, { signal: download.signal });
+        if (!response.ok) throw new Error(`Video request failed: ${response.status}`);
+        const video = await response.blob();
+        if (download.signal.aborted) return;
+        url = URL.createObjectURL(video);
+        setDownloadedVideo(url);
+        setVideoStatus("Video ready");
+      } catch {
+        if (!download.signal.aborted) setVideoStatus("Video will stream");
+      }
+    }
+    // Let the photos load first.
+    const timer = window.setTimeout(() => void start(), 1500);
+    return () => {
+      window.clearTimeout(timer);
+      download.abort();
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, []);
+
+  // If the video slide comes up before the download is done, give the connection to the player.
+  useEffect(() => {
+    if (active.id === "video" && !downloadedVideo) videoDownload.current?.abort();
+  }, [active.id, downloadedVideo]);
+
+  // The video fades to black, so bring up the QR code slide as soon as it finishes.
+  useEffect(() => {
+    if (active.id !== "video") return;
+    const video = currentVideo();
+    video?.addEventListener("ended", advance);
+    return () => video?.removeEventListener("ended", advance);
+  }, [active.id]);
 
   useEffect(() => {
     const sendSlide = () => {
@@ -114,7 +175,7 @@ export function Presentation({ content }: { content: Record<SlideId, ReactNode> 
           break;
         case " ":
           if (target instanceof HTMLElement && target.closest("button, a")) return;
-          if (!event.repeat) advance();
+          if (!event.repeat) playOrAdvance();
           break;
         case "arrowright":
         case "pagedown":
@@ -142,14 +203,60 @@ export function Presentation({ content }: { content: Record<SlideId, ReactNode> 
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [overviewOpen, openNotes, toggleFullscreen]);
 
+  // In full screen the mouse works like a remote: click or scroll down for next, right-click or scroll up to go back.
+  useEffect(() => {
+    if (!fullscreen || overviewOpen) return;
+    const element = deck.current;
+    let lastScroll = 0;
+    let idleTimer: number;
+
+    function onWheel(event: WheelEvent) {
+      if (event.ctrlKey || Math.abs(event.deltaY) < 4) return;
+      const newGesture = event.timeStamp - lastScroll > 200;
+      lastScroll = event.timeStamp;
+      if (!newGesture) return;
+      if (event.deltaY < 0) rewind();
+      else if (!currentVideo()) advance();
+    }
+    function onContextMenu(event: Event) {
+      event.preventDefault();
+      rewind();
+    }
+    function showCursor() {
+      window.clearTimeout(idleTimer);
+      element?.removeAttribute("data-idle");
+      idleTimer = window.setTimeout(() => element?.setAttribute("data-idle", ""), 2000);
+    }
+
+    showCursor();
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("contextmenu", onContextMenu);
+    window.addEventListener("mousemove", showCursor);
+    return () => {
+      window.clearTimeout(idleTimer);
+      element?.removeAttribute("data-idle");
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("contextmenu", onContextMenu);
+      window.removeEventListener("mousemove", showCursor);
+    };
+  }, [fullscreen, overviewOpen]);
+
+  function onDeckClick(event: MouseEvent<HTMLDivElement>) {
+    const target = event.target;
+    if (!(target instanceof Element) || !event.currentTarget.contains(target) || target.closest("a, button")) return;
+    if (!fullscreen && (!target.closest(".deck-stage") || window.getSelection()?.toString())) return;
+    playOrAdvance();
+  }
+
   return (
-    <div className="deck">
+    <div className="deck" ref={deck} onClick={onDeckClick}>
       <header className="deck-header">
         <div className="deck-brand">
           <Image src="/logos/y-via-logo.webp" width={36} height={36} alt="Y-VIA" preload />
           <span className="deck-brand-title">VMIS</span>
         </div>
         <div className="deck-tools">
+          {videoStatus && <p className="deck-video-status" role="status">{videoStatus}</p>}
           <Button asChild variant="ghost">
             <a href="/script" target="_blank" rel="noopener noreferrer" aria-label="Open full script in a new tab" title="Full script">
               <BookOpen aria-hidden="true" /><span>Full script</span>
@@ -166,8 +273,14 @@ export function Presentation({ content }: { content: Record<SlideId, ReactNode> 
 
       <main className="deck-stage">
         <article key={active.id} className="slide" aria-label={active.title} data-slide={active.id} data-step={reveal}>
-          <RevealContext.Provider value={reveal}>{content[active.id]}</RevealContext.Provider>
+          <DownloadedVideoContext.Provider value={downloadedVideo}>
+            <RevealContext.Provider value={reveal}>{content[active.id]}</RevealContext.Provider>
+          </DownloadedVideoContext.Provider>
         </article>
+        {/* Loads every slide's photos up front. */}
+        <div hidden>
+          {slides.map(({ id }) => id !== "video" && <div key={id}>{content[id]}</div>)}
+        </div>
       </main>
 
       <footer className="deck-footer">

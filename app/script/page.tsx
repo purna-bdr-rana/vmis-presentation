@@ -12,15 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default function ScriptPage() {
-  const sections = readPresentationScript()
-    .split(/(?=^## )/m)
-    .filter((section) => !/^## (?:Presentation context|Presentation references)\r?\n/.test(section));
-  const optional = sections.find((section) => section.startsWith("## Optional mention of Vimo"));
-  const script = sections
-    .filter((section) => section !== optional)
-    .flatMap((section) => optional && section.startsWith("## How the project began") ? [optional, section] : [section])
-    .join("\n\n");
-
   return (
     <main className="presenter-view">
       <header>
@@ -30,7 +21,7 @@ export default function ScriptPage() {
         </Button>
       </header>
       <article className="rehearsal-script">
-        <Markdown remarkPlugins={[remarkGfm]}>{script}</Markdown>
+        <Markdown remarkPlugins={[remarkGfm]}>{readPresentationScript()}</Markdown>
       </article>
     </main>
   );

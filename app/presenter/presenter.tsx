@@ -19,8 +19,8 @@ export function Presenter({ script }: { script: LaunchScript }) {
   const { index: activeIndex, reveal } = useDeckPosition();
   const active = slides[activeIndex];
   const upcoming = slides[activeIndex + 1];
-  const note = script.notes[active.id];
-  const advanceAt = "advanceAt" in note ? note.advanceAt : 1;
+  const steps = script.notes[active.id];
+  const sources = script.sources[active.id];
 
   useEffect(() => {
     function onSlideChanged(event: MessageEvent) {
@@ -46,30 +46,16 @@ export function Presenter({ script }: { script: LaunchScript }) {
       <header><strong>Speaker notes</strong><span>{slideNumber(activeIndex)} / {slideNumber(slides.length - 1)} · Step {reveal + 1} of {active.reveals + 1}</span></header>
       <article aria-label={active.title}>
         <h1>{active.title}</h1>
-        {note.paragraphs.map((paragraph, index) => (
-          <div key={paragraph}>
-            {active.reveals > 0 && index >= advanceAt && index < advanceAt + active.reveals && (
-              <strong className="text-primary">{index - advanceAt < reveal ? "Revealed" : "Press → before continuing"}</strong>
-            )}
-            <p><ScriptText text={paragraph} /></p>
+        {steps.map((paragraphs, step) => (
+          <div key={step}>
+            {step > 0 && <strong className="text-primary">{step <= reveal ? "Shown" : "Click, then say"}</strong>}
+            {paragraphs.map((paragraph) => <p key={paragraph}><ScriptText text={paragraph} /></p>)}
           </div>
         ))}
-        {active.id === "privacy" && (
-          <details className="presenter-context">
-            <summary>Optional mention of Vimo</summary>
-            {script.optionalVimo.map((paragraph) => <p key={paragraph}><ScriptText text={paragraph} /></p>)}
-          </details>
-        )}
-        {active.id === "launch" && (
-          <details className="presenter-context">
-            <summary>Launch context and timing</summary>
-            {script.context.map((paragraph) => <p key={paragraph}><ScriptText text={paragraph} /></p>)}
-          </details>
-        )}
-        {"sources" in note && (
+        {sources && (
           <section className="presenter-sources">
             <h2>Sources</h2>
-            {note.sources.map((source) => <p key={source}><ScriptText text={source} /></p>)}
+            {sources.map((source) => <p key={source}><ScriptText text={source} /></p>)}
           </section>
         )}
       </article>

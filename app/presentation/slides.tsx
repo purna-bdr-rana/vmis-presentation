@@ -1,12 +1,13 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import {
-  ArrowDown, ArrowUpRight, CalendarCheck, ClipboardCheck, FileText,
-  HeartHandshake, LockKeyhole, MapPinned, Medal, QrCode,
-  School, Search, ShieldCheck, UserRound, Users, type LucideIcon,
+  ArrowDown, ArrowUpRight, BadgeCheck, CalendarCheck, CalendarPlus, ClipboardList, Clock,
+  FileSpreadsheet, FileText, Building2, LockKeyhole, MapPin, Medal, QrCode, ScrollText,
+  Smartphone, Sparkles, UserRound, Users, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SlideId } from "./deck";
+import { DemoVideo } from "./demo-video";
 import { AnimatedCount, Reveal } from "./reveal";
 
 const liveSite = "https://vmis.bhutanyouth.org/";
@@ -35,7 +36,7 @@ function PartnerMarks() {
 function Wordmark() {
   return (
     <span className="wordmark" role="img" aria-label="VMIS">
-      <span>V</span><span>M</span><span className="sapling-letter">I</span><span>S</span>
+      <span>V</span><span>M</span><span>I</span><span>S</span>
     </span>
   );
 }
@@ -61,25 +62,77 @@ function Cover() {
   );
 }
 
+function HandsUp({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="slide-frame hands-up">
+      <Photo name="hands" alt="Y-VIA members raising their hands" />
+      <div>
+        <h1>{title}</h1>
+        <Reveal at={1} as="p">{children}</Reveal>
+      </div>
+    </div>
+  );
+}
+
 function Story() {
   return (
     <div className="slide-frame story">
-      <h1>It starts with one activity</h1>
+      <h1>Meet Sonam</h1>
       <ol className="story-prints">
         <Reveal as="li" at={0}>
           <Photo name="saplings" alt="Young volunteers holding saplings" />
-          <p>Join a friend</p>
+          <p>Goes tree planting with a friend</p>
         </Reveal>
         <Reveal as="li" at={1}>
-          <Photo name="hands" alt="Members raising their hands" />
-          <p>Come back</p>
+          <Photo name="volunteers-in-session" alt="Y-VIA members sharing a joke during a session" />
+          <p>Goes again. And again.</p>
         </Reveal>
         <Reveal as="li" at={2}>
-          <Photo name="yvia-leadership" alt="Y-VIA members leading a group activity" />
-          <p>Welcome others</p>
+          <Photo name="yvia-leadership" alt="Y-VIA members laughing together outdoors" />
+          <p>Shows new volunteers what to do</p>
         </Reveal>
       </ol>
-      <Reveal at={3} as="p" className="takeaway">A year later, how do you see how far you’ve come?</Reveal>
+    </div>
+  );
+}
+
+function File({ children }: { children: ReactNode }) {
+  return <span className="file"><FileSpreadsheet aria-hidden="true" />{children}</span>;
+}
+
+function WithoutVmis() {
+  return (
+    <div className="slide-frame problems">
+      <h1>Imagine there’s no VMIS</h1>
+      <ol>
+        <li>
+          <div className="stage-icon"><UserRound aria-hidden="true" /></div>
+          <h2>Sonam</h2>
+          <Reveal at={0} className="evidence">
+            <span className="bubble">How many hours?</span>
+            <Reveal at={1} as="span" className="bubble reply">Umm... many?</Reveal>
+          </Reveal>
+        </li>
+        <li>
+          <div className="stage-icon"><Users aria-hidden="true" /></div>
+          <h2>Coordinator</h2>
+          <Reveal at={2} className="evidence">
+            <File>attendance sheet</File>
+            <File>final.xlsx</File>
+            <Reveal at={3} as="span" className="punchline"><File>final final.xlsx</File></Reveal>
+          </Reveal>
+        </li>
+        <li>
+          <div className="stage-icon"><Building2 aria-hidden="true" /></div>
+          <h2>YDF</h2>
+          <Reveal at={4} className="evidence pile">
+            <File>school 1.xlsx</File>
+            <File>school 2.xlsx</File>
+            <File>school 3.xlsx</File>
+            <File>and more...</File>
+          </Reveal>
+        </li>
+      </ol>
     </div>
   );
 }
@@ -107,55 +160,43 @@ function Reach() {
   );
 }
 
-const roles = [
-  {
-    icon: UserRound,
-    title: "Volunteers",
-    work: "Sign up for activities and track their volunteer hours.",
-  },
-  {
-    icon: School,
-    title: "Cluster coordinators",
-    work: "Manage activities and attendance at their assigned school or institution.",
-  },
-  {
-    icon: MapPinned,
-    title: "Dzongkhag coordinators",
-    work: "Review reports and support cluster coordinators in their assigned dzongkhag.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "YDF administrators",
-    work: "Oversee activities and reports nationwide. Manage accounts, appointments and access.",
-  },
+const people: Stage[] = [
+  [UserRound, "Volunteer", "Can’t show the work"],
+  [Users, "Coordinator", "Stuck with the paperwork"],
+  [Building2, "YDF", "Can’t see the full picture"],
 ];
 
-function Roles() {
+function MeetVmis() {
   return (
-    <div className="slide-frame roles">
-      <h1>Who uses VMIS?</h1>
-      <ol className="role-scopes">
-        {roles.map(({ icon: Icon, title, work }, index) => (
-          <li key={title}>
-            <div className="scope-ring" aria-hidden="true" />
-            <div className="scope-marker"><Icon aria-hidden="true" /></div>
-            <div className="scope-copy">
-              <h2>{title}</h2>
-              <Reveal at={index}><p>{work}</p></Reveal>
-            </div>
-          </li>
-        ))}
-      </ol>
+    <div className="slide-frame meet">
+      <h1 className="sr-only">Meet VMIS</h1>
+      <div className="merge">
+        <ul className="people">
+          {people.map(([Icon, person, problem]) => (
+            <li key={person}>
+              <div className="stage-icon"><Icon aria-hidden="true" /></div>
+              <h2>{person}</h2>
+              <p>{problem}</p>
+            </li>
+          ))}
+        </ul>
+        <Reveal at={1} className="arrival">
+          <Wordmark />
+          <p>Volunteer Management Information System</p>
+        </Reveal>
+      </div>
+      <Reveal at={2} as="p" className="takeaway">One place where volunteers, coordinators and YDF all work together</Reveal>
     </div>
   );
 }
 
 type Stage = [LucideIcon, string, string];
 
-function Timeline({ title, stages }: { title: string; stages: Stage[] }) {
+function Timeline({ title, who, stages, children }: { title: string; who: string; stages: Stage[]; children?: ReactNode }) {
   return (
     <div className="slide-frame timeline">
       <h1>{title}</h1>
+      <p className="subtitle">{who}</p>
       <ol>
         {stages.map(([Icon, label, description], index) => (
           <li key={label}>
@@ -165,100 +206,75 @@ function Timeline({ title, stages }: { title: string; stages: Stage[] }) {
           </li>
         ))}
       </ol>
+      {children}
     </div>
   );
 }
 
-function ServiceRecord() {
-  return (
-    <div className="slide-frame record">
-      <h1>A record of your service</h1>
-      <p>Example of a 50-hour badge</p>
-      <div className="service-example">
-        <div className="hours">
-          <AnimatedCount from={48} to={50} /> verified hours
-        </div>
-        <div className="hour-track" aria-hidden="true"><div /><Medal /></div>
-        <div className="hour-status">
-          <p>2 hours under review</p>
-          <Reveal at={1} as="p">2 more hours confirmed · Badge earned</Reveal>
-        </div>
-      </div>
-      <Reveal at={2} as="p" className="takeaway">Keep a record of your activities, skills, badges and certificates.</Reveal>
-    </div>
-  );
-}
-
-function District() {
-  return (
-    <div className="slide-frame district">
-      <h1>Supporting local coordinators</h1>
-      <div className="district-root"><MapPinned />Dzongkhag coordinator</div>
-      <ul className="branches">
-        {["School A", "School B", "Institution C"].map((name) => (
-          <li key={name}>
-            <School /><h2>{name}</h2>
-            <p>Cluster coordinator</p>
-            <div><Users />Volunteers</div>
-          </li>
-        ))}
-      </ul>
-      <div className="district-actions">
-        <Reveal at={1}><FileText />Review reports and spot gaps</Reveal>
-        <Reveal at={2}><HeartHandshake />Follow up with coordinators</Reveal>
-      </div>
-    </div>
-  );
-}
-
-function Participation() {
-  return (
-    <div className="slide-frame participation">
-      <h1>Who are we reaching?</h1>
-      <div className="attendance">
-        <div><UserRound /><strong>1 volunteer</strong></div>
-        <Reveal at={1} className="visits">
-          <div className="event-icons"><CalendarCheck /><CalendarCheck /><CalendarCheck /></div>
-          <strong>3 events attended</strong>
-        </Reveal>
-      </div>
-      <Reveal at={2} as="p" className="takeaway">Where could YDF offer more opportunities or support?</Reveal>
-    </div>
-  );
-}
-
-const access: Stage[] = [
-  [UserRound, "Volunteers", "Their own service records"],
-  [Users, "Coordinators", "Records for their assigned groups or areas"],
-  [ShieldCheck, "Designated reviewers", "Parent or guardian consent when required"],
+const portfolio: [LucideIcon, string][] = [
+  [Clock, "Hours"],
+  [CalendarCheck, "Activities"],
+  [Sparkles, "Skills"],
+  [Medal, "Badges"],
+  [ScrollText, "Certificates"],
 ];
 
-function Privacy() {
+const badges = ["1-active", "2-committed", "3-dedicated", "4-outstanding", "5-elite"];
+
+function Portfolio() {
   return (
-    <div className="slide-frame privacy">
-      <h1>Who can see each record?</h1>
-      <ul>
-        {access.map(([Icon, role, records], index) => (
-          <li key={role}>
-            <h2><Icon />{role}</h2>
-            <Reveal at={index}><LockKeyhole /><p>{records}</p></Reveal>
-          </li>
-        ))}
-      </ul>
+    <div className="slide-frame portfolio">
+      <h1>Every hour adds up</h1>
+      <div className="hour-track" role="img" aria-label="Volunteer hours growing, with badges earned along the way">
+        <div />
+        {badges.map((badge) => <Image key={badge} src={`/badges/yvia-level-${badge}.webp`} width={512} height={512} sizes="20vw" loading="eager" alt="" />)}
+      </div>
+      <Reveal at={1} className="portfolio-card">
+        <h2>Sonam’s digital portfolio</h2>
+        <ul>
+          {portfolio.map(([Icon, label]) => <li key={label}><Icon aria-hidden="true" />{label}</li>)}
+        </ul>
+      </Reveal>
+      <Reveal at={2} as="p" className="takeaway">No more “Umm... many?”</Reveal>
     </div>
   );
 }
 
-function Capstone() {
+const dzongkhags = Array.from({ length: 20 }, (_, index) => index);
+const quietDzongkhag = 13;
+
+function WholeCountry() {
   return (
-    <div className="slide-frame capstone">
-      <h1>How the project began</h1>
-      <h2>Our final-year capstone at GCIT</h2>
-      <div className="partnership">
-        <PartnerMarks />
-        <Reveal at={1}><Wordmark /></Reveal>
+    <div className="slide-frame country">
+      <h1>Serve with heart</h1>
+      <p className="subtitle">YDF</p>
+      <div className="dzongkhags">
+        <ul role="img" aria-label="All 20 dzongkhags in one place">
+          {dzongkhags.map((number) => (
+            <li key={number} className={number === quietDzongkhag ? "quiet" : undefined} style={{ animationDelay: `${200 + number * 35}ms` }}><MapPin aria-hidden="true" /></li>
+          ))}
+        </ul>
+        <Reveal at={2} as="span" className="bubble reply">How can we help?</Reveal>
       </div>
-      <Reveal at={1} as="p" className="takeaway">“What is this person trying to get done today?”</Reveal>
+      <p className="facts"><span>Who signed up</span><span>Who came</span><span>Where</span></p>
+      <Reveal at={3} as="p" className="takeaway"><LockKeyhole aria-hidden="true" />People only see the records they’re allowed to see</Reveal>
+    </div>
+  );
+}
+
+function Vimo() {
+  return (
+    <div className="slide-frame vimo">
+      <h1>Just ask Vimo</h1>
+      <p className="subtitle">Our AI assistant inside VMIS</p>
+      <div className="chat">
+        <span className="bubble">How many hours do I have?</span>
+        <Reveal at={1} className="answer">
+          <div className="stage-icon"><Sparkles aria-hidden="true" /></div>
+          <span className="bubble reply">Sonam, you have 12 verified hours.</span>
+        </Reveal>
+      </div>
+      <p className="example">Example conversation</p>
     </div>
   );
 }
@@ -266,67 +282,77 @@ function Capstone() {
 function Thanks() {
   return (
     <div className="slide-frame thanks">
-      <h1>With thanks</h1>
+      <h1>Thank you</h1>
       <ul>
-        <Reveal as="li" at={0}><h2>YDF and Y-VIA</h2><p>Ms. Roma Pradhan and Sir Pema Wangdi</p></Reveal>
-        <Reveal as="li" at={1}><h2>Testing and feedback</h2><p>Y-VIA coordinators and members</p></Reveal>
-        <Reveal as="li" at={2}><h2>Capstone supervisor</h2><p>Ms. Pema Yangden</p></Reveal>
-        <Reveal as="li" at={3}><h2>GCIT development team</h2><p>Purna Bahadur Rana, Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley and Pelden Wangchuk</p></Reveal>
+        <Reveal as="li" at={0}><h2>Bhutan Youth Development Fund</h2><p>Ms. Roma Pradhan and Sir Pema Wangdi</p></Reveal>
+        <Reveal as="li" at={1}><h2>GCIT</h2><p>Gyalpozhing College of Information Technology</p></Reveal>
+        <Reveal as="li" at={2}><h2>Our supervisor</h2><p>Ms. Pema Yangden</p></Reveal>
+        <Reveal as="li" at={3}><h2>Everyone who tested VMIS</h2><p>Coordinators and Y-VIA members</p></Reveal>
+        <Reveal as="li" at={4}><h2>My teammates</h2><p>Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley and Pelden Wangchuk</p></Reveal>
       </ul>
+    </div>
+  );
+}
+
+function Together() {
+  return (
+    <div className="slide-frame together">
+      <div className="together-photos">
+        <Photo name="yvia-leadership" alt="Y-VIA members laughing together outdoors" />
+        <Reveal at={1}><Photo name="saplings" alt="Young volunteers holding saplings" /></Reveal>
+        <Reveal at={2}><Photo name="volunteer-speaking" alt="A Y-VIA volunteer addressing a group" /></Reveal>
+        <Reveal at={3}><Photo name="tree-planting" alt="Two volunteers tending saplings together" /></Reveal>
+      </div>
+      <div>
+        <h1>Say it together!</h1>
+        <div className="pledge">
+          <Reveal at={1} as="p">Be the change!</Reveal>
+          <Reveal at={2} as="p">Lead with purpose!</Reveal>
+          <Reveal at={3} as="p">Serve with heart!</Reveal>
+        </div>
+      </div>
     </div>
   );
 }
 
 export const slideContent = {
   launch: <Cover />,
-  "first-activity": <Story />,
+  "hands-up": <HandsUp title="Have you ever volunteered?">Exactly how many hours?</HandsUp>,
+  sonam: <Story />,
+  "without-vmis": <WithoutVmis />,
   "y-via": <Reach />,
-  "vmis-roles": <Roles />,
-  volunteers: (
-    <Timeline title="Finding an activity" stages={[
-      [Search, "Discover", "Find an activity and check who can join."],
-      [ClipboardCheck, "Register", "Check the time and place, then sign up."],
-      [HeartHandshake, "Participate", "Join the group and share your feedback afterwards."],
-    ]} />
-  ),
-  "event-record": <ServiceRecord />,
-  coordinators: (
-    <Timeline title="Organising an activity" stages={[
-      [ClipboardCheck, "Before", "Plan the event, get approval if needed and manage sign-ups."],
-      [QrCode, "On the day", "Check people in with a QR code or record attendance manually."],
-      [FileText, "Afterwards", "Use attendance and feedback to report results and plan follow-up."],
-    ]} />
-  ),
-  dzongkhag: <District />,
-  "programme-planning": <Participation />,
-  privacy: <Privacy />,
-  capstone: <Capstone />,
-  thanks: <Thanks />,
-  "looking-back": (
-    <div className="slide-frame reflection">
-      <h1>A year later</h1>
-      <div className="spread">
-        <div className="reflection-photos">
-          <Photo name="tree-planting" alt="Two volunteers tending saplings together" />
-          <Reveal at={1}>
-            <Photo name="volunteer-speaking" alt="A Y-VIA volunteer addressing a group" />
-          </Reveal>
-        </div>
-        <div className="reflection-copy">
-          <div className="reflection-intro">
-            <p>From planting trees with a friend to welcoming new volunteers.</p>
-            <Reveal at={1}><Wordmark /></Reveal>
-          </div>
-          <Reveal at={1} className="pledge">
-            <span>Be the change.</span><span>Lead with purpose.</span><span>Serve with heart.</span>
-          </Reveal>
-        </div>
-      </div>
+  "meet-vmis": <MeetVmis />,
+  slogan: (
+    <div className="slide-frame slogan">
+      <h1><span>Be the change.</span> <span>Lead with purpose.</span> <span>Serve with heart.</span></h1>
     </div>
   ),
+  volunteers: (
+    <Timeline title="Be the change" who="Volunteers" stages={[
+      [Smartphone, "Find and join", "See what’s coming up and tap Participate."],
+      [QrCode, "Check in, check out", "Scan the coordinator’s QR code when you arrive and when you leave."],
+      [BadgeCheck, "Get your hours", "Your coordinator confirms, and the hours go to your profile."],
+    ]} />
+  ),
+  portfolio: <Portfolio />,
+  coordinators: (
+    <Timeline title="Lead with purpose" who="Coordinators" stages={[
+      [CalendarPlus, "Before", "Create the event, choose who can join and see who’s signed up."],
+      [QrCode, "On the day", "Show the QR code. Volunteers check themselves in."],
+      [FileText, "Afterwards", "Attendance is ready for the report. No more “final final”!"],
+    ]}>
+      <Reveal at={3} as="p" className="takeaway"><ClipboardList aria-hidden="true" />Dzongkhag coordinators can see who might need a hand</Reveal>
+    </Timeline>
+  ),
+  ydf: <WholeCountry />,
+  vimo: <Vimo />,
+  thanks: <Thanks />,
+  "next-year": <HandsUp title="One year from now...">Every hand stays up.</HandsUp>,
+  together: <Together />,
+  video: <DemoVideo />,
   "thank-you": (
     <div className="slide-frame farewell">
-      <h1>Thank you</h1>
+      <h1>Find your first event</h1>
       <Image src="/presentation/vmis-link.png" width={462} height={462} loading="eager" unoptimized alt="Scan to open VMIS" />
       <Button asChild variant="link"><a href={liveSite} target="_blank" rel="noreferrer">vmis.bhutanyouth.org <ArrowUpRight aria-hidden="true" /></a></Button>
       <PartnerMarks />

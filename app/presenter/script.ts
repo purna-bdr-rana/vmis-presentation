@@ -2,58 +2,64 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { SlideId } from "../presentation/deck";
 
+const file = "VMIS_SCRIPT_FULL.md";
+
 export function readPresentationScript() {
-  return readFileSync(join(process.cwd(), "docs", "VMIS_LAUNCH_PRESENTATION.md"), "utf8");
+  return readFileSync(join(process.cwd(), "docs", file), "utf8").replaceAll("\r\n", "\n");
 }
 
+/**
+ * The words that go with each slide, in the order they're spoken.
+ * The first phrase starts the slide and each later one is a click on that slide.
+ */
+const cues: [SlideId, string, ...string[]][] = [
+  ["launch", "Kuzuzangpo la"],
+  ["hands-up", "Put your hand up if", "Now, keep your hand up"],
+  ["sonam", "Let me tell you about Sonam", "So Sonam goes again", "A year later, Sonam is"],
+  ["without-vmis", "Now imagine there's no VMIS", "\"Umm... many?\"", "Sonam's coordinator has", "Or the other one, called", "And at YDF, the team"],
+  ["y-via", "And that's just one Sonam", "Today, it has more than", "across all 20 dzongkhags"],
+  ["meet-vmis", "So Sonam can't show the work", "That's where VMIS comes in", "**One place where"],
+  ["slogan", "**Be the change. Lead with purpose."],
+  ["volunteers", "Let's start with \"Be the change\"", "On the day, Sonam scans", "Once the coordinator confirms"],
+  ["portfolio", "And those hours add up", "The hours, activities, skills", "Sonam doesn't have to say"],
+  ["coordinators", "Next, \"Lead with purpose\"", "On the day, you show", "And when it's time to write", "If you're a dzongkhag"],
+  ["ydf", "And then, \"Serve with heart\"", "If one dzongkhag goes quiet", "YDF can notice", "And because many of our"],
+  ["vimo", "*[Optional: skip", "and Vimo will check"],
+  ["thanks", "VMIS was our final-year", "Thank you to **GCIT**", "To our supervisor", "To the **coordinators", "And to my teammates"],
+  ["next-year", "This morning, I asked", "One year from now"],
+  ["together", "Y-VIA members, you know", "**Be the change!**", "**Lead with purpose!**", "**Serve with heart!**"],
+  ["video", "*[Play the video"],
+  ["thank-you", "That's VMIS!"],
+];
+
+const sources: Partial<Record<SlideId, string[]>> = {
+  "y-via": [
+    "The Y-VIA programme flyer, page 1, gives the founding year, original membership and programme reach.",
+    "Map boundaries from Bhutan’s National Spatial Data Infrastructure, as used by the VMIS public site.",
+  ],
+};
+
+/** Each slide's words as one list of paragraphs per click. */
 export function getScript() {
-  const markdown = readPresentationScript().replaceAll("\r\n", "\n");
-  const sections = new Map<string, string>();
+  const script = readPresentationScript();
+  let position = 0;
+  const steps = cues.flatMap(([id, ...phrases]) => phrases.map((phrase) => {
+    const start = script.indexOf(phrase, position);
+    if (start < 0) throw new Error(`Couldn’t find “${phrase}” in docs/${file}. Update the cues in app/presenter/script.ts to match the script.`);
+    position = start + phrase.length;
+    return { id, start };
+  }));
 
-  for (const section of markdown.split(/^## /m).slice(1)) {
-    const newline = section.indexOf("\n");
-    sections.set(section.slice(0, newline).trim(), section.slice(newline + 1).trim());
-  }
+  const notes = {} as Record<SlideId, string[][]>;
+  steps.forEach(({ id, start }, index) => {
+    const paragraphs = script.slice(start, steps[index + 1]?.start)
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter((paragraph) => paragraph && paragraph !== "---" && !paragraph.startsWith("## "));
+    (notes[id] ??= []).push(paragraphs);
+  });
 
-  function paragraphs(heading: string) {
-    const section = sections.get(heading);
-    if (!section) throw new Error(`Missing launch script section "${heading}".`);
-    return section.split(/\n\s*\n/).filter((line) => line !== "---");
-  }
-
-  const opening = paragraphs("Opening");
-  const volunteers = paragraphs("Finding an activity and building a service record");
-  const coordinators = paragraphs("Running activities and supporting coordinators");
-  const ydf = paragraphs("Seeing the bigger picture at YDF");
-  const project = paragraphs("How the project began");
-  const closing = paragraphs("Closing and handover");
-  const references = paragraphs("Presentation references")[0].split("\n").map((line) => line.replace(/^- /, ""));
-
-  const notes = {
-    launch: { paragraphs: opening.slice(0, 2), sources: [references[2]] },
-    "first-activity": { paragraphs: [...opening[2].split(/(?<=\.)\s+/), opening[3]] },
-    "y-via": {
-      paragraphs: opening.slice(4).flatMap((line) => line.split(/(?<=2003\.) | (?=across all 20 dzongkhags)/)),
-      sources: [references[0], "Map boundaries from Bhutan’s National Spatial Data Infrastructure, as used by the VMIS public site."],
-    },
-    "vmis-roles": { paragraphs: paragraphs("Who uses VMIS?"), advanceAt: 2 },
-    volunteers: { paragraphs: volunteers[0].split(/ (?=In VMIS,|You can also see)/) },
-    "event-record": { paragraphs: [...volunteers[1].split(/ (?=As those hours)/), ...volunteers.slice(2)] },
-    coordinators: { paragraphs: [coordinators[0], ...coordinators[1].split(/ (?=On the day,)/), coordinators[2]], advanceAt: 2 },
-    dzongkhag: { paragraphs: coordinators[3].split(/(?<=\.) /) },
-    "programme-planning": { paragraphs: [...ydf[0].split(/ (?=If the same person)/), ydf[1]] },
-    privacy: { paragraphs: ydf[2].split(/ (?=and coordinators|When a parent)/) },
-    capstone: { paragraphs: project.slice(0, 2), sources: [references[1]] },
-    thanks: { paragraphs: project.slice(2).flatMap((line) => line.split(/ (?=And to my teammates)/)) },
-    "looking-back": { paragraphs: closing.slice(0, 2) },
-    "thank-you": { paragraphs: closing.slice(2) },
-  } satisfies Record<SlideId, { paragraphs: string[]; sources?: string[]; advanceAt?: number }>;
-
-  return {
-    notes,
-    optionalVimo: paragraphs("Optional mention of Vimo"),
-    context: paragraphs("Presentation context").slice(1),
-  };
+  return { notes, sources };
 }
 
 export type LaunchScript = ReturnType<typeof getScript>;
