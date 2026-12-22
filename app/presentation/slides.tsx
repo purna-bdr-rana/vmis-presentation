@@ -1,13 +1,13 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import {
-  ArrowDown, ArrowUpRight, CalendarCheck, ClipboardCheck, Clock3, FileCheck2, FileText,
-  HeartHandshake, LockKeyhole, MapPinned, Medal, MessageCircle, QrCode,
+  ArrowDown, ArrowUpRight, CalendarCheck, ClipboardCheck, FileText,
+  HeartHandshake, LockKeyhole, MapPinned, Medal, QrCode,
   School, Search, ShieldCheck, UserRound, Users, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SlideId } from "./deck";
-import { Reveal, VolunteerCount } from "./reveal";
+import { AnimatedCount, Reveal } from "./reveal";
 
 const liveSite = "https://vmis.bhutanyouth.org/";
 
@@ -29,33 +29,6 @@ function PartnerMarks() {
       <li className="partner-mark partner-yvia"><Image src="/logos/y-via-logo.webp" width={400} height={399} unoptimized alt="Young Volunteers In Action" /></li>
       <li className="partner-mark partner-gcit"><Image src="/logos/gcit-logo.webp" width={600} height={424} unoptimized alt="Gyalpozhing College of Information Technology" /></li>
     </ul>
-  );
-}
-
-type Point = [LucideIcon, string, string];
-
-function Feature({ title, photo, alt, points, reverse = false }: {
-  title: string;
-  photo: string;
-  alt: string;
-  points: Point[];
-  reverse?: boolean;
-}) {
-  return (
-    <div className="slide-frame feature">
-      <h1>{title}</h1>
-      <div className={`spread ${reverse ? "reverse" : ""}`}>
-        <Photo name={photo} alt={alt} />
-        <ul className="points">
-          {points.map(([Icon, label, detail]) => (
-            <li key={label}>
-              <Icon aria-hidden="true" />
-              <div><h2>{label}</h2><p>{detail}</p></div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
   );
 }
 
@@ -120,7 +93,7 @@ function Reach() {
           <p className="founding"><strong>30</strong> members in 2003</p>
           <Reveal at={1}>
             <ArrowDown aria-hidden="true" />
-            <p><VolunteerCount /> active volunteers</p>
+            <p><AnimatedCount from={30} to={5000} suffix="+" /> active volunteers</p>
           </Reveal>
         </div>
         <div className="reach-map">
@@ -177,20 +150,101 @@ function Roles() {
   );
 }
 
+type Stage = [LucideIcon, string, string];
+
+function Timeline({ title, stages }: { title: string; stages: Stage[] }) {
+  return (
+    <div className="slide-frame timeline">
+      <h1>{title}</h1>
+      <ol>
+        {stages.map(([Icon, label, description], index) => (
+          <li key={label}>
+            <div className="stage-icon"><Icon aria-hidden="true" /></div>
+            <h2>{label}</h2>
+            <Reveal as="p" at={index}>{description}</Reveal>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function ServiceRecord() {
+  return (
+    <div className="slide-frame record">
+      <h1>A record of your service</h1>
+      <p>Example of a 50-hour badge</p>
+      <div className="service-example">
+        <div className="hours">
+          <AnimatedCount from={48} to={50} /> verified hours
+        </div>
+        <div className="hour-track" aria-hidden="true"><div /><Medal /></div>
+        <div className="hour-status">
+          <p>2 hours under review</p>
+          <Reveal at={1} as="p">2 more hours confirmed · Badge earned</Reveal>
+        </div>
+      </div>
+      <Reveal at={2} as="p" className="takeaway">Keep a record of your activities, skills, badges and certificates.</Reveal>
+    </div>
+  );
+}
+
+function District() {
+  return (
+    <div className="slide-frame district">
+      <h1>Supporting local coordinators</h1>
+      <div className="district-root"><MapPinned />Dzongkhag coordinator</div>
+      <ul className="branches">
+        {["School A", "School B", "Institution C"].map((name) => (
+          <li key={name}>
+            <School /><h2>{name}</h2>
+            <p>Cluster coordinator</p>
+            <div><Users />Volunteers</div>
+          </li>
+        ))}
+      </ul>
+      <div className="district-actions">
+        <Reveal at={1}><FileText />Review reports and spot gaps</Reveal>
+        <Reveal at={2}><HeartHandshake />Follow up with coordinators</Reveal>
+      </div>
+    </div>
+  );
+}
+
 function Participation() {
   return (
     <div className="slide-frame participation">
       <h1>Who are we reaching?</h1>
-      <p>Imagine one volunteer attending three events.</p>
-      <div className="comparison">
-        <div>
-          <div className="event-icons"><CalendarCheck /><CalendarCheck /><CalendarCheck /></div>
-          <strong>3 events</strong>
-        </div>
-        <div className="connector" />
+      <div className="attendance">
         <div><UserRound /><strong>1 volunteer</strong></div>
+        <Reveal at={1} className="visits">
+          <div className="event-icons"><CalendarCheck /><CalendarCheck /><CalendarCheck /></div>
+          <strong>3 events attended</strong>
+        </Reveal>
       </div>
-      <Reveal at={1} as="p" className="takeaway">Where could YDF offer more opportunities or support?</Reveal>
+      <Reveal at={2} as="p" className="takeaway">Where could YDF offer more opportunities or support?</Reveal>
+    </div>
+  );
+}
+
+const access: Stage[] = [
+  [UserRound, "Volunteers", "Their own service records"],
+  [Users, "Coordinators", "Records for their assigned groups or areas"],
+  [ShieldCheck, "Designated reviewers", "Parent or guardian consent when required"],
+];
+
+function Privacy() {
+  return (
+    <div className="slide-frame privacy">
+      <h1>Who can see each record?</h1>
+      <ul>
+        {access.map(([Icon, role, records], index) => (
+          <li key={role}>
+            <h2><Icon />{role}</h2>
+            <Reveal at={index}><LockKeyhole /><p>{records}</p></Reveal>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -199,9 +253,11 @@ function Capstone() {
   return (
     <div className="slide-frame capstone">
       <h1>How the project began</h1>
-      <PartnerMarks />
       <h2>Our final-year capstone at GCIT</h2>
-      <p>Working with YDF and Y-VIA gave us the chance to learn from the people who would use VMIS.</p>
+      <div className="partnership">
+        <PartnerMarks />
+        <Reveal at={1}><Wordmark /></Reveal>
+      </div>
       <Reveal at={1} as="p" className="takeaway">“What is this person trying to get done today?”</Reveal>
     </div>
   );
@@ -211,12 +267,12 @@ function Thanks() {
   return (
     <div className="slide-frame thanks">
       <h1>With thanks</h1>
-      <dl>
-        <div><dt>YDF and Y-VIA</dt><dd>Ms. Roma Pradhan and Sir Pema Wangdi</dd></div>
-        <div><dt>Testing and feedback</dt><dd>Y-VIA coordinators and members</dd></div>
-        <div><dt>Capstone supervisor</dt><dd>Ms. Pema Yangden</dd></div>
-        <div><dt>GCIT development team</dt><dd>Purna Bahadur Rana, Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley and Pelden Wangchuk</dd></div>
-      </dl>
+      <ul>
+        <Reveal as="li" at={0}><h2>YDF and Y-VIA</h2><p>Ms. Roma Pradhan and Sir Pema Wangdi</p></Reveal>
+        <Reveal as="li" at={1}><h2>Testing and feedback</h2><p>Y-VIA coordinators and members</p></Reveal>
+        <Reveal as="li" at={2}><h2>Capstone supervisor</h2><p>Ms. Pema Yangden</p></Reveal>
+        <Reveal as="li" at={3}><h2>GCIT development team</h2><p>Purna Bahadur Rana, Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley and Pelden Wangchuk</p></Reveal>
+      </ul>
     </div>
   );
 }
@@ -227,53 +283,23 @@ export const slideContent = {
   "y-via": <Reach />,
   "vmis-roles": <Roles />,
   volunteers: (
-    <Feature title="Finding an activity" photo="volunteers-in-session" alt="Y-VIA members planning together"
-      points={[
-        [Search, "Find a way to help", "See what’s happening and who can join."],
-        [MapPinned, "Make a plan", "Check the time and place, then sign up."],
-        [CalendarCheck, "Keep track", "See what’s coming up and where you’ve volunteered."],
-      ]} />
+    <Timeline title="Finding an activity" stages={[
+      [Search, "Discover", "Find an activity and check who can join."],
+      [ClipboardCheck, "Register", "Check the time and place, then sign up."],
+      [HeartHandshake, "Participate", "Join the group and share your feedback afterwards."],
+    ]} />
   ),
-  "event-record": (
-    <div className="slide-frame record">
-      <h1>A record of your service</h1>
-      <ul className="milestones">
-        <li><MessageCircle /><h2>Feedback</h2><p>Tell organisers what worked and what could improve.</p></li>
-        <li><Clock3 /><h2>Service hours</h2><p>See confirmed hours and those still under review.</p></li>
-        <li><Medal /><h2>Recognition</h2><p>Track your next badge and keep your certificates.</p></li>
-      </ul>
-      <Reveal at={1} className="takeaway">Your portfolio brings your activities, skills and achievements together.</Reveal>
-    </div>
-  ),
+  "event-record": <ServiceRecord />,
   coordinators: (
-    <div className="slide-frame operations">
-      <h1>Organising an activity</h1>
-      <p>Cluster coordinators</p>
-      <ol className="milestones">
-        <li><ClipboardCheck /><h2>Before</h2><p>Plan the activity, get approval if needed and see who signs up.</p></li>
-        <li><QrCode /><h2>On the day</h2><p>Check people in with a QR code or take attendance manually.</p></li>
-        <li><FileText /><h2>Afterwards</h2><Reveal at={1} as="p">Use attendance and feedback to report what happened and what comes next.</Reveal></li>
-      </ol>
-    </div>
+    <Timeline title="Organising an activity" stages={[
+      [ClipboardCheck, "Before", "Plan the event, get approval if needed and manage sign-ups."],
+      [QrCode, "On the day", "Check people in with a QR code or record attendance manually."],
+      [FileText, "Afterwards", "Use attendance and feedback to report results and plan follow-up."],
+    ]} />
   ),
-  dzongkhag: (
-    <Feature title="Supporting local coordinators" photo="youth-participation" reverse
-      alt="Young people collaborating on an outdoor activity"
-      points={[
-        [Users, "Dzongkhag coordinators", "See activities across schools and institutions in their area."],
-        [FileCheck2, "Review reports", "See which reports have come in and which are missing."],
-        [HeartHandshake, "Follow up", "Check in with cluster coordinators who may need support."],
-      ]} />
-  ),
+  dzongkhag: <District />,
   "programme-planning": <Participation />,
-  privacy: (
-    <Feature title="Who can see each record?" photo="hands" alt="Young participants at a Y-VIA event"
-      points={[
-        [UserRound, "Volunteers", "See their own service records."],
-        [LockKeyhole, "Coordinators", "See records for the groups or areas they support."],
-        [ShieldCheck, "Guardian consent", "Designated reviewers check permission when it’s required."],
-      ]} />
-  ),
+  privacy: <Privacy />,
   capstone: <Capstone />,
   thanks: <Thanks />,
   "looking-back": (
