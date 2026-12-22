@@ -1,7 +1,8 @@
 export const slides = [
   { id: "launch", title: "VMIS", section: "Opening", reveals: 0 },
   { id: "first-activity", title: "It starts with one activity", section: "Opening", reveals: 3 },
-  { id: "y-via", title: "Y-VIA across Bhutan", section: "Y-VIA", reveals: 0 },
+  { id: "y-via", title: "Y-VIA across Bhutan", section: "Y-VIA", reveals: 2 },
+  { id: "vmis-roles", title: "Who uses VMIS?", section: "Roles", reveals: 3 },
   { id: "volunteers", title: "Finding an activity", section: "Volunteers", reveals: 0 },
   { id: "event-record", title: "A record of your service", section: "Volunteers", reveals: 1 },
   { id: "coordinators", title: "Organising an activity", section: "Cluster", reveals: 1 },

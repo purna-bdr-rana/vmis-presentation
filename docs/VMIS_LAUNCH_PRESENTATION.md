@@ -24,13 +24,25 @@ Imagine a Y-VIA member who goes tree planting with a friend. A few months later,
 
 A year goes by. That volunteer wants to look back at the time they’ve given and the things they’ve helped with. Their coordinator wants to confirm who took part. And at YDF, the programme team wants to know how activities like this are reaching young people across Bhutan.
 
-Y-VIA started with 30 members in 2003. Today, young people take part in all 20 dzongkhags. So imagine that same story playing out at schools and in communities around the country. VMIS helps volunteers keep track of what they’ve done, helps coordinators run activities and gives YDF a clearer picture of who’s taking part.
+Y-VIA started with 30 members in 2003. Since then, it’s grown to more than 5,000 active volunteers across all 20 dzongkhags.
+
+## Who uses VMIS?
+
+So how does everyone work together across a network that size?
+
+Think of that tree-planting activity. Volunteers use VMIS to sign up and keep track of the hours they’ve given.
+
+A cluster coordinator manages activities at the school or institution they’re assigned to. For the tree planting, they organise the day, see who’s signed up and record who takes part.
+
+Now imagine several schools in the same dzongkhag organising similar activities. The Dzongkhag coordinator oversees the work across their assigned dzongkhag. They review reports from those schools and help cluster coordinators plan what to do next.
+
+At YDF, administrators manage VMIS across all schools, institutions and dzongkhags. They can manage activities and review reports anywhere in the country. They also look after user accounts, assign coordinators and decide who can access what in the system.
 
 ## Finding an activity and building a service record
 
-Let’s start with that volunteer. They can use VMIS to find an activity, check when and where it’s happening and see whether they can join. Once they’ve signed up, they can keep track of what’s coming up and look back at activities they’ve already attended.
+Let’s go back to that first invitation. A friend asks, “Would you like to come along?” Before saying yes, you’d probably want to know when and where to meet, and whether you can join. In VMIS, you can find the activity, check those details and sign up. You can also see what else is coming up.
 
-After an activity, they can tell the organisers what went well and what could be better. They can also see how many hours of volunteering have been confirmed and how many are still waiting to be checked. As those hours add up, they can see how close they are to earning their next badge. If they receive a certificate, they can get a copy through VMIS.
+Afterwards, volunteers can look back at the activities they’ve attended and tell the organisers what went well and what could be better. They can also see how many hours of volunteering have been confirmed and how many are still waiting to be checked. As those hours add up, they can see how close they are to earning their next badge. If they receive a certificate, they can get a copy through VMIS.
 
 Over time, they can put together a record of the activities they’ve joined, the skills they’ve picked up and what they’ve achieved. Say they’re applying for a leadership opportunity. When someone asks about a time they took responsibility, they can talk about how they went from joining an activity with a friend to helping a new group of volunteers get started.
 

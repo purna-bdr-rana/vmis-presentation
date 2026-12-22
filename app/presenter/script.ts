@@ -33,9 +33,10 @@ export function getScript() {
     launch: { paragraphs: opening.slice(0, 2), sources: [references[2]] },
     "first-activity": { paragraphs: [...opening[2].split(/(?<=\.)\s+/), opening[3]] },
     "y-via": {
-      paragraphs: opening.slice(4),
+      paragraphs: opening.slice(4).flatMap((line) => line.split(/(?<=2003\.) | (?=across all 20 dzongkhags)/)),
       sources: [references[0], "Map boundaries from Bhutan’s National Spatial Data Infrastructure, as used by the VMIS public site."],
     },
+    "vmis-roles": { paragraphs: paragraphs("Who uses VMIS?"), advanceAt: 2 },
     volunteers: { paragraphs: volunteers.slice(0, 1) },
     "event-record": { paragraphs: volunteers.slice(1) },
     coordinators: { paragraphs: coordinators.slice(0, 3), advanceAt: 2 },

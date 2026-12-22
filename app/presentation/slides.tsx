@@ -1,13 +1,13 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import {
-  ArrowUpRight, CalendarCheck, ClipboardCheck, Clock3, FileCheck2, FileText,
+  ArrowDown, ArrowUpRight, CalendarCheck, ClipboardCheck, Clock3, FileCheck2, FileText,
   HeartHandshake, LockKeyhole, MapPinned, Medal, MessageCircle, QrCode,
-  Search, ShieldCheck, UserRound, Users, type LucideIcon,
+  School, Search, ShieldCheck, UserRound, Users, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SlideId } from "./deck";
-import { Reveal } from "./reveal";
+import { Reveal, VolunteerCount } from "./reveal";
 
 const liveSite = "https://vmis.bhutanyouth.org/";
 
@@ -116,13 +116,63 @@ function Reach() {
     <div className="slide-frame reach">
       <h1>Y-VIA across Bhutan</h1>
       <div className="map-layout">
-        <div>
-          <p><strong>30</strong> members in 2003</p>
-          <p><strong>20</strong> dzongkhags today</p>
+        <div className="growth">
+          <p className="founding"><strong>30</strong> members in 2003</p>
+          <Reveal at={1}>
+            <ArrowDown aria-hidden="true" />
+            <p><VolunteerCount /> active volunteers</p>
+          </Reveal>
         </div>
-        <Image src="/presentation/bhutan-programme-reach.webp" width={1000} height={600}
-          alt="Y-VIA reaches all 20 dzongkhags of Bhutan" loading="eager" />
+        <div className="reach-map">
+          <Image src="/presentation/bhutan-boundaries.webp" width={1432} height={754}
+            alt="Bhutan’s 20 dzongkhags" loading="eager" />
+          <Image src="/presentation/bhutan-programme-reach.webp" width={1432} height={754}
+            alt="" loading="eager" />
+        </div>
       </div>
+    </div>
+  );
+}
+
+const roles = [
+  {
+    icon: UserRound,
+    title: "Volunteers",
+    work: "Sign up for activities and track their volunteer hours.",
+  },
+  {
+    icon: School,
+    title: "Cluster coordinators",
+    work: "Manage activities and attendance at their assigned school or institution.",
+  },
+  {
+    icon: MapPinned,
+    title: "Dzongkhag coordinators",
+    work: "Review reports and support cluster coordinators in their assigned dzongkhag.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "YDF administrators",
+    work: "Oversee activities and reports nationwide. Manage accounts, appointments and access.",
+  },
+];
+
+function Roles() {
+  return (
+    <div className="slide-frame roles">
+      <h1>Who uses VMIS?</h1>
+      <ol className="role-scopes">
+        {roles.map(({ icon: Icon, title, work }, index) => (
+          <li key={title}>
+            <div className="scope-ring" aria-hidden="true" />
+            <div className="scope-marker"><Icon aria-hidden="true" /></div>
+            <div className="scope-copy">
+              <h2>{title}</h2>
+              <Reveal at={index}><p>{work}</p></Reveal>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -175,6 +225,7 @@ export const slideContent = {
   launch: <Cover />,
   "first-activity": <Story />,
   "y-via": <Reach />,
+  "vmis-roles": <Roles />,
   volunteers: (
     <Feature title="Finding an activity" photo="volunteers-in-session" alt="Y-VIA members planning together"
       points={[
