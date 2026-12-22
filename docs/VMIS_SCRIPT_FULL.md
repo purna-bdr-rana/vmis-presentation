@@ -128,19 +128,19 @@ Oh, and if you ever get stuck, just ask **Vimo**, our AI assistant inside VMIS. 
 
 ## 7. Thank you
 
-VMIS was our final-year capstone project, and we didn't do it alone.
+And that's what VMIS can do. But five students didn't get here alone.
 
-Thank you to the **Bhutan Youth Development Fund**, for trusting a group of students with something this important.
+It started with the **Bhutan Youth Development Fund**, who trusted a group of students with something this important. Thank you for believing in us.
 
-**Madam Roma Pradhan** and **Sir Pema Wangdi**, thank you for helping us understand what Y-VIA really needs. We asked a lot of questions, and you answered them all.
+At YDF, **Madam Roma Pradhan** and **Sir Pema Wangdi** helped us understand what Y-VIA really needs. We came with a lot of questions, and you answered every one of them. Thank you both.
 
-Thank you to **GCIT**, for giving us the chance to build something real, for real people.
+Our college, **GCIT**, made this our final-year project, and gave us the chance to build something real, for real people. Thank you.
 
-To our supervisor, **Ms. Pema Yangden**, thank you for guiding us from start to finish.
+And whenever we got stuck, we had our supervisor, **Ms. Pema Yangden**. Thank you, Ma'am, for guiding us from start to finish.
 
-To the **coordinators and Y-VIA members** who tested VMIS and told us honestly what to fix, thank you. It's better because of you.
+Then came the real test: putting VMIS in the hands of the people who'll use it. To the **coordinators and Y-VIA members** who tried it, and told us honestly what to fix, thank you. It's better because of you.
 
-And to my teammates, **Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley and Pelden Wangchuk**: we did it!
+And of course, my team: **Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley and Pelden Wangchuk**. We did it!
 
 *[Lead the applause for them.]*
 
@@ -150,21 +150,11 @@ And thank you, everyone, for listening, and for putting your hands up!
 
 ## 8. The ending
 
-This morning, I asked who knows exactly how many hours they've volunteered.
+Speaking of hands, remember my question? I asked if you knew exactly how many hours you've volunteered.
 
 One year from now, I'd love to ask you that again, and see **every hand stay up**.
 
-*[Pause. Then bring the energy up.]*
-
-Y-VIA members, you know these words better than I do. So help me finish. Nice and loud!
-
-**Be the change!**
-
-**Lead with purpose!**
-
-**Serve with heart!**
-
-*[Let the room settle.]*
+*[Pause. Let it land.]*
 
 Now you've heard enough from me. Let's see VMIS in action.
 

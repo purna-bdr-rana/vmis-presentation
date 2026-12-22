@@ -8,7 +8,7 @@ Practise from this page. The full wording is in [VMIS_SCRIPT_FULL.md](VMIS_SCRIP
 2. **Sonam without VMIS:** three people, three problems
 3. **The slogan:** three people, three answers
 4. **Thank you**
-5. **Hands stay up → slogan together → video**
+5. **Hands stay up → video**
 
 The middle is easy to remember because the problems and answers match:
 
@@ -63,17 +63,18 @@ The middle is easy to remember because the problems and answers match:
 - *Optional:* Vimo, "How many hours do I have?"
 
 **7. Thank you** (1 min)
-1. YDF
-2. Madam Roma Pradhan and Sir Pema **Wangdi**
-3. GCIT
-4. Supervisor, Ms. Pema **Yangden**
-5. Coordinators and members who tested VMIS
-6. Teammates: Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley, Pelden Wangchuk
-7. Everyone listening
+- "Five students didn't get here alone."
+1. **It started with** YDF, who trusted us
+2. **At YDF:** Madam Roma Pradhan and Sir Pema **Wangdi** answered all our questions
+3. **Our college,** GCIT, gave us the chance to build something real
+4. **Whenever we got stuck:** our supervisor, Ms. Pema **Yangden**
+5. **Then came the real test:** coordinators and members who tried it
+6. **And of course, my team:** Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley, Pelden Wangchuk
+7. **Everyone,** for listening and putting your hands up
 
 **8. The ending** (½ min)
+- "Speaking of hands, remember my question?"
 - One year from now, every hand stays up
-- Slogan together, loud
 - "Let's see VMIS in action." → **play the video**
 
 **After the video**
@@ -95,7 +96,6 @@ The middle is easy to remember because the problems and answers match:
 
 - **Few hands go up:** "You're being shy! I know there are volunteers here."
 - **Someone keeps a hand up for the hours question:** "Amazing! You're the only one. Let's help everyone else."
-- **Nobody joins the slogan:** keep going and say all three lines yourself.
 - **You forget a part:** go to the next line of the slogan. It tells you who to talk about.
 - **You're running late:** skip Vimo and the dzongkhag coordinator point. Keep every thank-you.
 - **The video won't play:** "While we fix that, you can open it yourself: vmis.bhutanyouth.org."

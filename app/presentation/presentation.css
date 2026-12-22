@@ -105,7 +105,7 @@
   line-height: 1.07;
   text-wrap: balance;
 }
-.takeaway, .pledge { font-weight: 590; letter-spacing: -.02em; }
+.takeaway { font-weight: 590; letter-spacing: -.02em; }
 .slide-frame h2 { font-size: 2.55cqi; font-weight: 620; letter-spacing: -.025em; }
 .slide-frame svg { width: 3.6cqi; height: 3.6cqi; color: var(--brand-ink); stroke-width: 1.65; }
 .slide-photo { position: relative; overflow: hidden; }
@@ -312,21 +312,6 @@
 .thanks li { display: grid; grid-template-columns: 43% 1fr; align-items: center; gap: 2cqi; padding-block: 1.65cqi; }
 .thanks h2 { font-size: 2.14cqi; color: var(--brand-ink); }
 
-.together { display: grid; grid-template-columns: 46fr 54fr; gap: 5cqi; text-align: left; }
-.together-photos { display: grid; }
-.together-photos > * {
-  grid-area: 1 / 1;
-  background: white;
-  box-shadow: 0 .6cqi 1.6cqi #29231d24, 0 0 0 1px #29231d10;
-}
-.together-photos .slide-photo { height: 35cqi; border: .75cqi solid white; }
-.together-photos > :nth-child(1) { transform: rotate(-3deg); }
-.together-photos > :nth-child(2) { transform: translate(3%, 2%) rotate(3deg); }
-.together-photos > :nth-child(3) { transform: translate(-3%, -2%) rotate(-2deg); }
-.together-photos > :nth-child(4) { transform: translate(2%, 1%) rotate(2deg); }
-.together-photos > [data-reveal="waiting"] { transform: translate(30%, -8%) rotate(13deg); }
-.pledge { margin-top: 2.6cqi; color: var(--brand-ink); font-size: 5cqi; letter-spacing: -.035em; line-height: 1.3; }
-
 .farewell { gap: 1.6cqi; }
 .farewell > img { width: 20cqi; }
 .farewell a { font-size: 1.9cqi; min-height: 44px; }
@@ -402,7 +387,7 @@
   .slide-frame h1 { font-size: 8.5cqi; }
   .slide-frame h2 { font-size: 5.25cqi; }
   .slide-frame svg { width: 7cqi; height: 7cqi; }
-  .cover, .map-layout, .timeline ol, .problems ol, .people, .hands-up, .together { grid-template-columns: 1fr; }
+  .cover, .map-layout, .timeline ol, .problems ol, .people, .hands-up { grid-template-columns: 1fr; }
   .cover-copy { padding: 0; }
   .cover h1 { font-size: 16cqi; margin: 7cqi 0 3cqi; }
   .cover-copy > p { font-size: 6.6cqi; }
@@ -425,9 +410,9 @@
   .map-layout { gap: 7cqi; }
   .growth strong { font-size: 16cqi; }
   .founding strong { font-size: 10cqi; }
-  .hands-up .slide-photo, .together-photos .slide-photo { height: 58cqi; border-width: 1.5cqi; }
+  .hands-up .slide-photo { height: 58cqi; border-width: 1.5cqi; }
   .hands-up h1 { font-size: 9.5cqi; }
-  .hands-up p, .pledge { font-size: 8cqi; }
+  .hands-up p { font-size: 8cqi; }
   .timeline ol, .problems ol, .people { gap: 6cqi; text-align: left; }
   .timeline li, .people li { display: grid; grid-template-columns: 14cqi 1fr; column-gap: 4cqi; }
   .stage-icon { grid-row: span 2; width: 14cqi; height: 14cqi; margin: 0; }

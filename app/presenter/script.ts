@@ -25,9 +25,8 @@ const cues: [SlideId, string, ...string[]][] = [
   ["coordinators", "Next, \"Lead with purpose\"", "On the day, you show", "And when it's time to write", "If you're a dzongkhag"],
   ["ydf", "And then, \"Serve with heart\"", "If one dzongkhag goes quiet", "YDF can notice", "And because many of our"],
   ["vimo", "*[Optional: skip", "and Vimo will check"],
-  ["thanks", "VMIS was our final-year", "Thank you to **GCIT**", "To our supervisor", "To the **coordinators", "And to my teammates"],
-  ["next-year", "This morning, I asked", "One year from now"],
-  ["together", "Y-VIA members, you know", "**Be the change!**", "**Lead with purpose!**", "**Serve with heart!**"],
+  ["thanks", "And that's what VMIS can do", "Our college, **GCIT**", "And whenever we got stuck", "Then came the real test", "And of course, my team"],
+  ["next-year", "Speaking of hands", "One year from now"],
   ["video", "*[Play the video"],
   ["thank-you", "That's VMIS!"],
 ];

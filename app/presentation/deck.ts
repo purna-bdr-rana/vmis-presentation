@@ -16,7 +16,6 @@ const allSlides = [
   { id: "vimo", title: "Just ask Vimo", section: "Vimo", reveals: 1 },
   { id: "thanks", title: "Thank you", section: "Thank you", reveals: 4 },
   { id: "next-year", title: "One year from now", section: "Ending", reveals: 1 },
-  { id: "together", title: "Say it together", section: "Ending", reveals: 3 },
   { id: "video", title: "VMIS in action", section: "Video", reveals: 0 },
   { id: "thank-you", title: "Find your first event", section: "Goodbye", reveals: 0 },
 ] as const;

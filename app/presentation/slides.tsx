@@ -294,27 +294,6 @@ function Thanks() {
   );
 }
 
-function Together() {
-  return (
-    <div className="slide-frame together">
-      <div className="together-photos">
-        <Photo name="yvia-leadership" alt="Y-VIA members laughing together outdoors" />
-        <Reveal at={1}><Photo name="saplings" alt="Young volunteers holding saplings" /></Reveal>
-        <Reveal at={2}><Photo name="volunteer-speaking" alt="A Y-VIA volunteer addressing a group" /></Reveal>
-        <Reveal at={3}><Photo name="tree-planting" alt="Two volunteers tending saplings together" /></Reveal>
-      </div>
-      <div>
-        <h1>Say it together!</h1>
-        <div className="pledge">
-          <Reveal at={1} as="p">Be the change!</Reveal>
-          <Reveal at={2} as="p">Lead with purpose!</Reveal>
-          <Reveal at={3} as="p">Serve with heart!</Reveal>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export const slideContent = {
   launch: <Cover />,
   "hands-up": <HandsUp title="Have you ever volunteered?">Exactly how many hours?</HandsUp>,
@@ -348,7 +327,6 @@ export const slideContent = {
   vimo: <Vimo />,
   thanks: <Thanks />,
   "next-year": <HandsUp title="One year from now...">Every hand stays up.</HandsUp>,
-  together: <Together />,
   video: <DemoVideo />,
   "thank-you": (
     <div className="slide-frame farewell">
