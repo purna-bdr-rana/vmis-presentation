@@ -1,15 +1,17 @@
 export const slides = [
-  { id: "launch", title: "VMIS", section: "Opening", reveals: 1 },
-  { id: "first-activity", title: "It starts with one activity", section: "Opening", reveals: 2 },
-  { id: "y-via", title: "Y-VIA across Bhutan", section: "The programme", reveals: 3 },
-  { id: "event-record", title: "How an event becomes a service record", section: "How VMIS works", reveals: 4 },
-  { id: "volunteers", title: "A record of your service", section: "Volunteers", reveals: 2 },
-  { id: "coordinators", title: "Running an event in VMIS", section: "Coordinators", reveals: 2 },
-  { id: "programme-planning", title: "Planning across schools and dzongkhags", section: "YDF", reveals: 3 },
-  { id: "vmis-roles", title: "Who does what in VMIS?", section: "VMIS roles", reveals: 3 },
-  { id: "demo", title: "Demo video", section: "Demo", reveals: 0 },
-  { id: "looking-back", title: "Looking back on a year of service", section: "Closing", reveals: 2 },
-  { id: "thank-you", title: "Thank you", section: "Handover", reveals: 2 },
+  { id: "launch", title: "VMIS", section: "Opening", reveals: 0 },
+  { id: "first-activity", title: "It starts with one activity", section: "Opening", reveals: 3 },
+  { id: "y-via", title: "Y-VIA across Bhutan", section: "Y-VIA", reveals: 0 },
+  { id: "volunteers", title: "Finding an activity", section: "Volunteers", reveals: 0 },
+  { id: "event-record", title: "A record of your service", section: "Volunteers", reveals: 1 },
+  { id: "coordinators", title: "Organising an activity", section: "Cluster", reveals: 1 },
+  { id: "dzongkhag", title: "Supporting local coordinators", section: "Dzongkhag", reveals: 0 },
+  { id: "programme-planning", title: "Who are we reaching?", section: "YDF", reveals: 1 },
+  { id: "privacy", title: "Who can see each record?", section: "Privacy", reveals: 0 },
+  { id: "capstone", title: "How the project began", section: "GCIT", reveals: 1 },
+  { id: "thanks", title: "With thanks", section: "Partners", reveals: 0 },
+  { id: "looking-back", title: "A year later", section: "Closing", reveals: 1 },
+  { id: "thank-you", title: "Thank you", section: "Handover", reveals: 0 },
 ] as const;
 
 export type SlideId = (typeof slides)[number]["id"];

@@ -20,7 +20,6 @@
   --brand-orange: #f08a24;
   --brand-ink: #b54708;
   --brand-highlight: #ffc078;
-  --font-serif: "Source Serif 4 Variable", Georgia, serif;
   --radius: 0.625rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -66,11 +65,8 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
 .presenter-view p { max-width: 70ch; margin: 12px 0; font-size: 1.08rem; line-height: 1.62; }
 .presenter-view h2 { font-size: 1.15rem; font-weight: 680; }
 .presenter-view h3 { color: var(--primary); font-size: 1.07rem; font-weight: 680; font-variant-numeric: tabular-nums; }
-.presenter-section, .presenter-context, .presenter-sources, .presenter-view footer { margin-top: 24px; padding-top: 17px; border-top: 1px solid var(--border); }
+.presenter-context, .presenter-sources, .presenter-view footer { margin-top: 24px; padding-top: 17px; border-top: 1px solid var(--border); }
 .presenter-context summary { cursor: pointer; font-weight: 650; }
-.presenter-demo { display: grid; gap: 12px; margin-top: 18px; }
-.presenter-demo li { padding: 12px 14px; background: var(--muted); }
-.presenter-demo p { margin: 7px 0 0; }
 .presenter-sources, .presenter-view footer { color: var(--muted-foreground); }
 .presenter-sources p { font-size: 0.94rem; }
 .presenter-view footer { display: flex; flex-wrap: wrap; gap: 8px; }

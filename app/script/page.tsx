@@ -12,11 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function ScriptPage() {
-  const script = readPresentationScript()
+  const sections = readPresentationScript()
     .split(/(?=^## )/m)
-    .filter((section) => !/^## (?:Presentation context|Presentation references)\r?\n/.test(section))
-    .join("")
-    .replace(/^\*(?!\*)[^\r\n]+\*[\t ]*\r?\n/gm, "");
+    .filter((section) => !/^## (?:Presentation context|Presentation references)\r?\n/.test(section));
+  const optional = sections.find((section) => section.startsWith("## Optional mention of Vimo"));
+  const script = sections
+    .filter((section) => section !== optional)
+    .flatMap((section) => optional && section.startsWith("## How the project began") ? [optional, section] : [section])
+    .join("\n\n");
 
   return (
     <main className="presenter-view">
@@ -27,18 +30,7 @@ export default function ScriptPage() {
         </Button>
       </header>
       <article className="rehearsal-script">
-        <Markdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            table: ({ children }) => (
-              <div className="overflow-x-auto" role="region" aria-label="Demo timing table" tabIndex={0}>
-                <table>{children}</table>
-              </div>
-            ),
-          }}
-        >
-          {script}
-        </Markdown>
+        <Markdown remarkPlugins={[remarkGfm]}>{script}</Markdown>
       </article>
     </main>
   );

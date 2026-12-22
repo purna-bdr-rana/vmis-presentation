@@ -20,6 +20,7 @@ export function Presenter({ script }: { script: LaunchScript }) {
   const active = slides[activeIndex];
   const upcoming = slides[activeIndex + 1];
   const note = script.notes[active.id];
+  const advanceAt = "advanceAt" in note ? note.advanceAt : 1;
 
   useEffect(() => {
     function onSlideChanged(event: MessageEvent) {
@@ -45,31 +46,17 @@ export function Presenter({ script }: { script: LaunchScript }) {
       <header><strong>Speaker notes</strong><span>{slideNumber(activeIndex)} / {slideNumber(slides.length - 1)} · Step {reveal + 1} of {active.reveals + 1}</span></header>
       <article aria-label={active.title}>
         <h1>{active.title}</h1>
-        {note.paragraphs.map((paragraph) => <p key={paragraph}><ScriptText text={paragraph} /></p>)}
-        {active.id === "vmis-roles" && (
-          <section className="presenter-section">
-            <h2>Transition to the demo</h2>
-            {script.demoTransition.map((paragraph) => <p key={paragraph}><ScriptText text={paragraph} /></p>)}
-          </section>
-        )}
-        {active.id === "demo" && (
+        {note.paragraphs.map((paragraph, index) => (
+          <div key={paragraph}>
+            {active.reveals > 0 && index >= advanceAt && index < advanceAt + active.reveals && (
+              <strong className="text-primary">{index - advanceAt < reveal ? "Revealed" : "Press → before continuing"}</strong>
+            )}
+            <p><ScriptText text={paragraph} /></p>
+          </div>
+        ))}
+        {active.id === "privacy" && (
           <details className="presenter-context">
-            <summary>Demo recording script · 2 min 30 sec</summary>
-            {script.demoSetup.map((paragraph) => <p key={paragraph}><ScriptText text={paragraph} /></p>)}
-            <ol className="presenter-demo">
-              {script.demoSteps.map((step) => (
-                <li key={step.time}>
-                  <h3><ScriptText text={step.time} /></h3>
-                  <p><ScriptText text={step.show} /></p>
-                  <p><ScriptText text={step.say} /></p>
-                </li>
-              ))}
-            </ol>
-          </details>
-        )}
-        {active.id === "looking-back" && (
-          <details className="presenter-context">
-            <summary>Optional mention of Vimo after the demo</summary>
+            <summary>Optional mention of Vimo</summary>
             {script.optionalVimo.map((paragraph) => <p key={paragraph}><ScriptText text={paragraph} /></p>)}
           </details>
         )}

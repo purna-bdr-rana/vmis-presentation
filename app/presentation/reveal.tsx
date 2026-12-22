@@ -27,25 +27,3 @@ export function Reveal({
     </Element>
   );
 }
-
-export function PhotoSequence({ children }: { children: ReactNode[] }) {
-  const active = useContext(RevealContext);
-
-  return (
-    <div className="photo-sequence">
-      {children.map((photo, index) => {
-        const distance = active - index;
-        return (
-          <div
-            key={index}
-            className="sequence-print"
-            data-position={distance < 0 ? "waiting" : distance === 0 ? "front" : distance === 1 ? "behind" : "back"}
-            aria-hidden={distance !== 0}
-          >
-            {photo}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
