@@ -16,7 +16,7 @@ The **10:15–10:25 a.m.** slot follows Uma Gurung’s introduction to Y‑VIA a
 
 ## Opening
 
-Good morning, respected Secretary General of YDF, Deputy President of GCIT, distinguished guests, Y-VIA coordinators and members, and everyone present here today. Thank you, Uma, for introducing Young Volunteers in Action and setting the context for today's presentation. 
+Good morning, respected Secretary General of YDF, Deputy President of GCIT, distinguished guests, Y-VIA coordinators and members, and everyone present here today.
 
 I am Purna Bahadur Rana, and I’m here today on behalf of the GCIT development team that built VMIS.
 
@@ -80,7 +80,7 @@ We’ll know VMIS is doing its job when a volunteer can answer those questions a
 
 I’d like to thank my teammates, Leki Wangmo Rai, Khenden Zangmo, Wangchen Thinley and Pelden Wangchuk, for building VMIS with me.
 
-On behalf of our team, I’d like to thank the Bhutan Youth Development Fund and the Y‑VIA team for partnering with GCIT on this project. A special thank you to Ms. Roma Pardhan and Sir Pema Wandgdi, our main focal persons at YDF, for helping us understand what Y‑VIA needed from VMIS. We’re also grateful to our supervisor, Ms. Pema Yangden, for her guidance and support throughout the capstone.
+On behalf of our team, I’d like to thank the Bhutan Youth Development Fund and the Y‑VIA team for partnering with GCIT on this project. A special thank you to Ms. Roma Pradhan and Sir Pema Wangdi, our main focal persons at YDF, for helping us understand what Y‑VIA needed from VMIS. We’re also grateful to our supervisor, Ms. Pema Yangden, for her guidance and support throughout the capstone.
 
 Thank you. I’ll hand back to the programme team for the official launch.
 

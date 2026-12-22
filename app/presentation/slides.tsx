@@ -320,7 +320,7 @@ function ThankYou() {
               <li>Pelden Wangchuk</li>
             </ul>
           </div>
-          <div><h2>Bhutan Youth Development Fund and Y-VIA</h2><p>Ms. Roma Pardhan and Sir Pema Wandgdi</p></div>
+          <div><h2>Bhutan Youth Development Fund and Y-VIA</h2><p>Ms. Roma Pradhan and Sir Pema Wangdi</p></div>
           <div><h2>GCIT capstone supervision</h2><p>Ms. Pema Yangden</p></div>
         </Reveal>
         <PartnerMarks />
